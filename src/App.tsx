@@ -14,6 +14,23 @@ import {
 export default function App() {
   // Navigation active section tracking
   const [activeTab, setActiveTab] = useState("hero");
+
+  // Scroll to top visibility & handler
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  };
   
   // Interactive Simulator State
   const [isSimulating, setIsSimulating] = useState(false);
@@ -363,7 +380,7 @@ export default function App() {
                 </span>
               </div>
               
-              <h1 className="font-display text-4.5xl sm:text-5.5xl md:text-7xl font-light tracking-tighter text-white leading-[0.95] mb-6 italic" style={{ fontFamily: 'Georgia, serif' }}>
+              <h1 className="font-display text-4.5xl sm:text-5.5xl md:text-7xl font-light tracking-tighter text-white leading-[0.95] mb-6 italic">
                 Your Vehicle Is <br className="hidden sm:inline" />
                 <span className="not-italic font-sans text-white/30 tracking-normal text-3xl sm:text-4xl md:text-5xl block mt-2">
                   Ready For The Future.
@@ -531,7 +548,7 @@ export default function App() {
                   <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse" />
                   <span>LIVE CRYPTOGRAPHIC HARDWARE PROBE</span>
                 </div>
-                <h2 className="text-2xl font-display font-light text-white mt-1.5" style={{ fontFamily: 'Georgia, serif' }}>
+                <h2 className="text-2xl font-display font-light text-white mt-1.5">
                   Dynamic On-Device Telemetry Auditing
                 </h2>
                 <p className="text-white/60 text-xs mt-3 leading-relaxed font-light tracking-wide">
@@ -845,7 +862,7 @@ export default function App() {
           <section id="privacy" className="space-y-8 scroll-mt-24 print-page-break">
             <div className="border-b border-white/10 pb-4 text-left">
               <p className="text-[10px] font-mono text-brand-primary tracking-[0.25em] uppercase font-bold">SECTION 04 // PROTOCOL COMPARISONS</p>
-              <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-tight mt-1.5" style={{ fontFamily: 'Georgia, serif' }}>Privacy & Security Assessment</h2>
+              <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-tight mt-1.5">Privacy & Security Assessment</h2>
             </div>
 
             {/* Side-by-side luxurious layout structure */}
@@ -908,7 +925,7 @@ export default function App() {
                   <div className="p-3 bg-brand-primary/10 border border-brand-primary/20 text-brand-primary rounded-sm inline-block">
                     <Icons.Lock className="w-5 h-5" />
                   </div>
-                  <h3 className="text-2xl font-display font-light text-white tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>Zero Cloud Architecture</h3>
+                  <h3 className="text-2xl font-display font-light text-white tracking-tight">Zero Cloud Architecture</h3>
                   <p className="text-white/50 text-xs sm:text-sm leading-relaxed font-light tracking-wide">
                     Unlike standard automotive setups, Astrateq enforces offline local microprocessors. Driver profiling is physically impossible because credentials and data keys remain on your person inside your vehicle.
                   </p>
@@ -937,7 +954,7 @@ export default function App() {
         <section id="scorecard" className="space-y-8 scroll-mt-24 print-page-break">
           <div className="border-b border-white/10 pb-4 text-left">
             <p className="text-[10px] font-mono text-brand-primary tracking-[0.25em] uppercase font-bold">SECTION 05 // COMPREHENSIVE RATING SYSTEM</p>
-            <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-tight mt-1.5" style={{ fontFamily: 'Georgia, serif' }}>Compatibility Scorecard</h2>
+            <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-tight mt-1.5">Compatibility Scorecard</h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -978,7 +995,7 @@ export default function App() {
             {/* Right progress bars and interactive hardware grid list */}
             <div className="lg:col-span-8 glass-panel p-6 sm:p-8 rounded-sm border-white/10 space-y-6 text-left">
               <div>
-                <h3 className="font-display font-semibold text-white tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>Advanced Telemetry Subscale Performance</h3>
+                <h3 className="font-display font-semibold text-white tracking-tight">Advanced Telemetry Subscale Performance</h3>
                 <p className="text-white/40 text-xs mt-1">Real-time parameters verified across custom physical vehicle integration boards.</p>
               </div>
 
@@ -1042,7 +1059,7 @@ export default function App() {
         <section id="membership" className="space-y-8 scroll-mt-24 print-page-break">
           <div className="border-b border-white/10 pb-4 text-left">
             <p className="text-[10px] font-mono text-brand-primary tracking-[0.25em] uppercase font-bold">SECTION 06 // RESERVATION PRIVILEGES</p>
-            <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-tight mt-1.5" style={{ fontFamily: 'Georgia, serif' }}>Founding Member Benefits</h2>
+            <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-tight mt-1.5">Founding Member Benefits</h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -1056,7 +1073,7 @@ export default function App() {
                 <div className="flex justify-between items-start">
                   <div className="space-y-1">
                     <span className="block text-[8px] font-mono tracking-widest text-[#D4AF37] uppercase font-bold">ASTRATEQ SOVEREIGN DISPATCH</span>
-                    <span className="block font-display font-light text-xl text-white tracking-wider" style={{ fontFamily: 'Georgia, serif' }}>FOUNDING MEMBER</span>
+                    <span className="block font-display font-light text-xl text-white tracking-wider">FOUNDING MEMBER</span>
                   </div>
                   <div className="relative w-10 h-8 rounded-sm bg-gradient-to-br from-[#D4AF37]/30 to-[#D4AF37]/5 border border-[#D4AF37]/20 flex items-center justify-center overflow-hidden">
                     <div className="grid grid-cols-3 gap-0.5 w-6 h-5">
@@ -1123,7 +1140,7 @@ export default function App() {
                         </span>
                       </div>
                       
-                      <h4 className="font-display font-semibold text-sm text-white" style={{ fontFamily: 'Georgia, serif' }}>
+                      <h4 className="font-display font-semibold text-sm text-white">
                         {benefit.title}
                       </h4>
                       <p className="text-white/50 text-xs leading-relaxed font-light">
@@ -1150,7 +1167,7 @@ export default function App() {
         <section id="roadmap" className="space-y-8 scroll-mt-24 print-page-break">
           <div className="border-b border-white/10 pb-4 text-left">
             <p className="text-[10px] font-mono text-brand-primary tracking-[0.25em] uppercase font-bold">SECTION 07 // PRODUCT ROADMAP</p>
-            <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-tight mt-1.5" style={{ fontFamily: 'Georgia, serif' }}>Astrateq Architecture Delivery Timeline</h2>
+            <h2 className="text-3xl sm:text-4xl font-display font-light text-white tracking-tight mt-1.5">Astrateq Architecture Delivery Timeline</h2>
           </div>
 
           <div className="relative">
@@ -1197,7 +1214,7 @@ export default function App() {
                           </span>
                         </div>
 
-                        <h4 className="font-display font-semibold text-lg text-white" style={{ fontFamily: 'Georgia, serif' }}>
+                        <h4 className="font-display font-semibold text-lg text-white">
                           {step.stage}
                         </h4>
                         
@@ -1244,7 +1261,7 @@ export default function App() {
               <span className="text-[9px] font-mono tracking-widest text-[#D4AF37] bg-[#D4AF37]/10 px-3 py-1 rounded-sm border border-[#D4AF37]/25 inline-block uppercase font-bold">
                 SYSTEM CONCLUSION
               </span>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-tight leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-light text-white tracking-tight leading-tight">
                 The Future Of Vehicle Intelligence Begins Here.
               </h2>
             </div>
@@ -1283,7 +1300,7 @@ export default function App() {
             <div className="md:col-span-4 space-y-4">
               <div className="flex items-center gap-2">
                 <Icons.Activity className="w-5 h-5 text-brand-primary" />
-                <span className="font-display font-semibold text-lg text-white uppercase tracking-wider" style={{ fontFamily: 'Georgia, serif' }}>Astrateq Gadgets</span>
+                <span className="font-display font-semibold text-lg text-white uppercase tracking-wider">Astrateq Gadgets</span>
               </div>
               <p className="text-white/40 text-xs leading-relaxed max-w-sm font-light">
                 Sovereign offline-first diagnostic systems, delivering high-speed cybersecurity integrations and local edge intelligence frameworks directly to luxury automobile configurations.
@@ -1335,6 +1352,23 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* SCROLL TO TOP FLOATING BUTTON */}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            onClick={scrollToTop}
+            className="fixed bottom-6 right-6 p-3 rounded-sm bg-brand-primary text-[#030C24] shadow-lg border border-brand-primary/45 hover:bg-[#FAF9F6] hover:text-[#030C24] transition-all duration-300 z-50 cursor-pointer flex items-center justify-center glow-cyan"
+            aria-label="Scroll to top"
+            id="scroll-to-top-btn"
+          >
+            <Icons.ChevronUp className="w-5 h-5 stroke-[2.5]" />
+          </motion.button>
+        )}
+      </AnimatePresence>
 
     </div>
   );

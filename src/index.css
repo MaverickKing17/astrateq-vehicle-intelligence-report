@@ -2,40 +2,40 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-bg: #FAF9F6;
-  --color-brand-primary: #C5A059;
-  --color-brand-secondary: #4A453E;
-  --color-brand-muted: rgba(31, 30, 27, 0.45);
-  --color-cyber-cyan: #C5A059;
-  --color-cyber-mint: #4A453E;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Georgia", "Space Grotesk", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-brand-bg: #030C24;
+  --color-brand-primary: #D4AF37;
+  --color-brand-secondary: #00D4FF;
+  --color-brand-muted: rgba(255, 255, 255, 0.4);
+  --color-cyber-cyan: #00D4FF;
+  --color-cyber-mint: #00C9A7;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Segoe UI Web (West European)", "Segoe UI Historic", sans-serif;
+  --font-display: "Segoe UI Semibold", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Consolas", "JetBrains Mono", monospace;
 }
 
 body {
-  background-color: #FAF9F6;
-  color: #1F1E1B;
+  background-color: #030C24;
+  color: #FFFFFF;
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Premium gradient backgrounds mimicking warm heavyweight physical paper */
+/* Premium gradient backgrounds mimicking electric midnight sapphire */
 .bg-mesh {
   background-image: 
-    radial-gradient(at 15% 15%, rgba(197, 160, 89, 0.07) 0px, transparent 45%),
-    radial-gradient(at 85% 85%, rgba(74, 69, 62, 0.04) 0px, transparent 55%),
-    radial-gradient(at 50% 50%, rgba(250, 249, 246, 0.98) 0px, rgba(244, 241, 234, 1) 100%);
+    radial-gradient(at 15% 15%, rgba(0, 212, 255, 0.12) 0px, transparent 45%),
+    radial-gradient(at 85% 85%, rgba(197, 160, 89, 0.08) 0px, transparent 55%),
+    radial-gradient(at 50% 50%, rgba(3, 12, 36, 0.98) 0px, rgba(2, 8, 25, 1) 100%);
 }
 
-/* Glassmorphism styling matching solid milled fine stationery layers */
+/* Glassmorphism styling matching deep aerospace carbon layers with vibrant neon border accents */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(3, 12, 36, 0.75);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(197, 160, 89, 0.16);
-  box-shadow: 0 10px 40px -15px rgba(31, 30, 27, 0.05);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  box-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.7);
 }
 
 .glass-panel-hover {
@@ -43,51 +43,56 @@ body {
 }
 
 .glass-panel-hover:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(195, 160, 89, 0.45);
-  box-shadow: 0 16px 45px -12px rgba(195, 160, 89, 0.15);
+  background: rgba(4, 18, 54, 0.9);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 16px 45px -12px rgba(0, 212, 255, 0.25);
 }
 
-/* Accent Glows scaled elegantly for alabaster surfaces */
+/* Accent Glows scaled elegantly for deep electric surfaces */
 .glow-cyan {
-  box-shadow: 0 0 35px -5px rgba(195, 160, 89, 0.15);
+  box-shadow: 0 0 35px -5px rgba(0, 212, 255, 0.3);
 }
 
 .glow-mint {
-  box-shadow: 0 0 35px -5px rgba(74, 69, 62, 0.06);
+  box-shadow: 0 0 35px -5px rgba(0, 201, 167, 0.25);
 }
 
 .glow-text-cyan {
-  text-shadow: 0 0 15px rgba(195, 160, 89, 0.25);
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
 }
 
 .glow-text-mint {
-  text-shadow: 0 0 15px rgba(74, 69, 62, 0.15);
+  text-shadow: 0 0 15px rgba(0, 201, 167, 0.4);
 }
 
-/* Automatic contrast mapping for luxury light dossier layout */
-body h1:not(#terminal-section *):not(.text-black):not(#cta-sim-trigger *), 
-body h2:not(#terminal-section *):not(.text-black):not(#cta-sim-trigger *):not(#scorecard *), 
-body h3:not(#terminal-section *):not(.text-black):not(#cta-sim-trigger *), 
-body h4:not(#terminal-section *):not(.text-black):not(#cta-sim-trigger *) {
-  color: #1F1E1B !important;
+/* Automatic contrast mapping for ultra-vivid readability on neon blue canvas */
+body h1, body h2, body h3, body h4, body h5, body h6 {
+  color: #FFFFFF !important;
+  font-family: var(--font-display) !important;
 }
 
-body .text-white:not(#terminal-section *):not(.text-black):not(.bg-brand-primary *):not(#cta-sim-trigger *):not(#scorecard *):not(.font-bold) {
-  color: #1F1E1B !important;
+body p {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
 }
 
-body .text-white\/60:not(#terminal-section *),
-body .text-white\/50:not(#terminal-section *),
-body .text-gray-300:not(#terminal-section *),
+body .text-white,
+body .text-white\/90,
+body .text-white\/80,
+body .text-white\/70,
+body .text-white\/60,
+body .text-white\/50,
+body .text-white\/40,
+body .text-gray-150,
+body .text-gray-200,
+body .text-gray-300,
+body .text-gray-400,
 body .text-gray-450 {
-  color: #55514A !important;
+  color: #FFFFFF !important; /* Forces absolute pure bright white across standard classes */
 }
 
-body .text-white\/40:not(#terminal-section *),
-body .text-gray-400:not(#terminal-section *),
-body .text-gray-500:not(#terminal-section *) {
-  color: #827C71 !important;
+body .text-gray-500 {
+  color: #E5E7EB !important; /* Give grey subtitles a bright, clearly visible silver-white color */
 }
 
 /* Hide scrollbars but keep functionality */
