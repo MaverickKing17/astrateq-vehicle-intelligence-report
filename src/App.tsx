@@ -233,16 +233,16 @@ export default function App() {
           <div className="flex items-center gap-3">
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-tr from-brand-primary to-brand-secondary rounded-sm blur opacity-30 group-hover:opacity-65 transition duration-500" />
-              <div className="relative bg-[#0A0A0B] text-white p-2 rounded-sm border border-white/10 flex items-center justify-center">
-                <div className="w-5 h-5 bg-gradient-to-tr from-[#D4AF37] to-[#F2E2B0] rounded-sm flex items-center justify-center text-[#0A0A0B]">
+              <div className="relative bg-[#1F1E1B] text-white p-2 rounded-sm border border-white/10 flex items-center justify-center">
+                <div className="w-5 h-5 bg-gradient-to-tr from-[#C5A059] to-[#FAF9F6] rounded-sm flex items-center justify-center text-[#1F1E1B]">
                   <Icons.Activity className="w-3.5 h-3.5" />
                 </div>
               </div>
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-display font-light text-xl tracking-[0.3em] text-white uppercase">ASTRATEQ</span>
-                <span className="text-[9px] font-mono tracking-widest text-brand-primary bg-brand-primary/10 px-1.5 py-0.5 rounded-sm border border-brand-primary/20 uppercase">
+                <span className="font-display font-light text-xl tracking-[0.3em] text-[#1F1E1B] uppercase">ASTRATEQ</span>
+                <span className="text-[9px] font-mono tracking-widest text-[#C5A059] bg-[#C5A059]/10 px-1.5 py-0.5 rounded-sm border border-[#C5A059]/30 uppercase font-semibold">
                   ACTIVE
                 </span>
               </div>
@@ -299,7 +299,7 @@ export default function App() {
       </header>
 
       {/* SECURE SUBNAVIGATION BAR (DESKTOP RAIL) */}
-      <nav className="no-print bg-[#0c182e]/40 backdrop-blur-md border-b border-white/5 sticky top-20 z-30 hidden md:block" id="sub-navigation">
+      <nav className="no-print bg-[#FAF9F6]/85 backdrop-blur-md border-b border-brand-primary/20 sticky top-20 z-30 hidden md:block" id="sub-navigation">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-1 h-12">
             {[
@@ -322,8 +322,8 @@ export default function App() {
                 }}
                 className={`px-3 py-1.5 rounded-sm text-[10px] font-mono uppercase tracking-[0.15em] transition-all ${
                   activeTab === tab.id 
-                    ? "text-[#D4AF37] bg-[#D4AF37]/10 border border-[#D4AF37]/20" 
-                    : "text-gray-400 hover:text-white hover:bg-white/5 border border-transparent"
+                    ? "text-brand-secondary bg-brand-primary/10 border border-brand-primary/35 font-semibold" 
+                    : "text-gray-500 hover:text-brand-secondary hover:bg-brand-primary/5 border border-transparent"
                 }`}
               >
                 {tab.label}
