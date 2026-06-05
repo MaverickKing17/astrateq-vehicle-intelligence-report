@@ -1,0 +1,6 @@
+{
+  "name": "Astrateq Diagnostic Compatibility Report",
+  "description": "Private premium interactive vehicle intelligence assessment and diagnostic compatibility report for Astrateq's upcoming Edge Sentinel platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

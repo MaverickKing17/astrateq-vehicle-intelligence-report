@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0A0A0B;
+  --color-brand-primary: #D4AF37;
+  --color-brand-secondary: #F2E2B0;
+  --color-brand-muted: rgba(255, 255, 255, 0.4);
+  --color-cyber-cyan: #00D4FF;
+  --color-cyber-mint: #00C9A7;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Georgia", "Space Grotesk", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  background-color: #0A0A0B;
+  color: #F8F9FA;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium gradient backgrounds */
+.bg-mesh {
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(212, 175, 55, 0.08) 0px, transparent 40%),
+    radial-gradient(at 90% 80%, rgba(242, 226, 176, 0.04) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(10, 10, 11, 0.95) 0px, rgba(5, 5, 6, 1) 100%);
+}
+
+/* Glassmorphism styling */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.015);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(212, 175, 55, 0.25);
+  box-shadow: 0 12px 40px -12px rgba(212, 175, 55, 0.15);
+}
+
+/* Accent Glows */
+.glow-cyan {
+  box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.2);
+}
+
+.glow-mint {
+  box-shadow: 0 0 35px -5px rgba(242, 226, 176, 0.15);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.glow-text-mint {
+  text-shadow: 0 0 15px rgba(242, 226, 176, 0.3);
+}
+
+/* Hide scrollbars but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print Optimization Styles */
+@media print {
+  body {
+    background: #0A0A0B !important;
+    color: #F8F9FA !important;
+    font-size: 11pt !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  
+  .glass-panel {
+    background: rgba(10, 10, 11, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+  
+  /* Prevent clipping of charts/elements during PDF prints */
+  img, svg, canvas {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
